@@ -1,17 +1,30 @@
 # Sonoff Basic R2 irrigation controller
 
-- WiFi Access Point:
-  - Name: Ontozo-Vezerlo
-  - Passworld: ontozo1234
-- Config interface hosted on the AP: 192.168.4.1
+This project is a Sonoff Basic R2 based irrigation relay controller. It turns on a relay for a specified duration at a specified interval. The device can modify its settings from its own WiFi access point, and stores the configuration in EEPROM so it persists after reboot.
 
-## Functionalty
+## WiFi and configuration interface
+
+You can switch the device to configuration mode by pressing the onboard button. It starts a wifi Acess Point with a web interface,
+
+- WiFi name: `Ontozo-Vezerlo`
+- Password: `ontozo1234`
+- Configuration page: `http://192.168.4.1`
+
+When you connect to this network, the configuration page can be opened in a browser. From there, you can change:
+
+- `interval` = irrigation interval in minutes
+- `duration` = irrigation duration in seconds
+
+The changes are saved immediately and take effect right away.
+
+## Operation modes
 
 ### Control mode
 
 - The relay switches on for "durationSeconds" once every
     "intervalMinutes", for as long as the device is powered.
 - The status LED blinks 200 ms on, every 5 s.
+- The device boots up to this mode, so this is the default mode.
 
 ### Configuration mode (toggled with the onboard button)
 
