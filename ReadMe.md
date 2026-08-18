@@ -1,8 +1,9 @@
 # Sonoff Basic R2 irrigation controller
 
-- WiFi:
+- WiFi Access Point:
   - Name: Ontozo-Vezerlo
   - Passworld: ontozo1234
+- Config interface hosted on the AP: 192.168.4.1
 
 ## Functionalty
 
